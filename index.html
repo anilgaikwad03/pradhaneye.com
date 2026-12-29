@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#ffffff">
@@ -48,15 +48,11 @@
       "postalCode": "413001",
       "addressCountry": "IN"
     },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.5",
-      "reviewCount": "10"
-    },
+    "department": {"@type": "MedicalClinic", "name": "Pradhan Eye Care, Jule Solapur", "telephone": "+91-9881004307", "address": {"@type": "PostalAddress", "streetAddress": "Behind K.L.E. English Medium School, near D-Mart, Jule Solapur", "addressLocality": "Solapur", "addressRegion": "MH", "postalCode": "413004", "addressCountry": "IN"}},
     "contactPoint": {
       "@type": "ContactPoint",
       "telephone": "+91-9881004304",
-      "contactType": "emergency service",
+      "contactType": "appointments",
       "availableLanguage": ["English", "Marathi"]
     }
   }
@@ -446,50 +442,13 @@ html {
   <!-- CSS Libraries -->
   <link href="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.css" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="./tailwind.config.js" defer></script>
+  <script src="./tailwind.config.js"></script>
 
-<body class="overflow-x-hidden overflow-y-scroll selection:bg-red-400 selection:text-primary" oncontextmenu="return false">
+<body class="overflow-x-hidden overflow-y-scroll selection:bg-red-400 selection:text-primary">
   <my-header></my-header>
   
-  <ul id="sideMenu"
-  class="flex xl:hidden flex-col justify-between py-20 px-10 gap-8 fixed -right-64 top-0 bottom-0 w-64 z-50 text-lg tracking-[2px] font-primary items-center h-screen bg-white transition duration-500">
-
-  <!-- Close button -->
-  <div class="absolute right-6 top-6" onclick="closeMenu()">
-    <img src="./images/close-black.png" alt="Close menu" class="w-6 cursor-pointer">
-  </div>
-
-  <!-- Navigation links -->
-  <nav class="flex flex-col items-center gap-6 w-full">
-    <li><a href="./index.html" onclick="closeMenu()">Home</a></li>
-    <li><a href="./about.html" onclick="closeMenu()">About</a></li>
-    <li><a href="./doctors.html" onclick="closeMenu()">Doctors</a></li>
-    <li><a href="./services.html" onclick="closeMenu()">Services</a></li>
-    <li><a href="./gallery.html" onclick="closeMenu()">Gallery</a></li>
-    <li><a href="./insurance.html" onclick="closeMenu()">Insurance</a></li>
-    <li><a href="./testimonials.html" onclick="closeMenu()">Testimonials</a></li>
-    <li><a href="./contact.html" onclick="closeMenu()">Contact</a></li>
-  </nav>
-
-  <!-- Contact information -->
-  <div class="text-center text-sm font-secondary text-gray-700 mt-10">
-    <img src="./images/pradhan-nabh-logo.png" alt="Pradhan Eye Hospital Logo" class="w-48 mb-2">
-    50, Railway Lines<br>
-    Dr. M.G. Pradhan Marg<br>
-    Solapur - 413001<br>
-    <a href="mailto:pradhaneye@gmail.com" class="block mt-2 text-blue-600 underline">pradhaneye@gmail.com</a>
-    <a href="https://wa.me/919881004304" target="_blank" class="block mt-1 text-green-600 underline">
-      WhatsApp:9881004304
-    </a>
-  </div>
-</ul>
-
-  <div class="lg:-mb-2">
-    <marquee loop="infinite" behavior="scroll" direction="left" scrollamount="6"
-    style="font-family: 'Segoe UI', Arial, sans-serif; letter-spacing: 1px; color: white; background-color: #0c4a6e; padding: 12px 16px; margin-top: 80px; font-size: 16px;">
-    Welcome to Pradhan Eye Hospital & Lasik Laser Center, Solapur &nbsp;&nbsp;&nbsp; | 🏥 NABH accredited eye hospital &nbsp;&nbsp;&nbsp; | 📍 50, Railway Lines, Dr. M.G. Pradhan Marg, Solapur - 413001 &nbsp;&nbsp;&nbsp; | 📞 Emergency Contact: 9881004304 / 7058659342 &nbsp;&nbsp;&nbsp; | 📧 pradhaneye@gmail.com
-    </marquee>
-  </div>
+  
+  <div class="ph-strip"><span>NABH accredited eye hospital</span><span>Second branch now open at Jule Solapur: <a href="tel:+919881004307">98810 04307</a></span></div>
 
   <div id="default-carousel" class="relative w-full" data-carousel="slide">
     <!-- Carousel wrapper -->
@@ -841,48 +800,12 @@ html {
     </div>
   </section>
 
+  <my-branches></my-branches>
   <my-footer></my-footer>
 
   <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
   <script src="./script.js"></script>
-  <script>
-    // Disable right-click
-    document.addEventListener('contextmenu', function(e) {
-        e.preventDefault();
-    }, false);
-    
-    // Disable Ctrl+U, Ctrl+Shift+I, F12, Ctrl+Shift+C
-    document.addEventListener('keydown', function(e) {
-        if (
-            e.ctrlKey && (e.key === 'u' || e.key === 'U') ||  // Ctrl+U
-            e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'C') ||  // Ctrl+Shift+I/C
-            e.key === 'F12'  // F12
-        ) {
-            e.preventDefault();
-        }
-    });
-
-    // Show modal after page loads
-window.addEventListener("load", function () {
-  const modal = document.getElementById("discountModal");
-  const closeBtn = document.getElementById("closeModal");
-
-  modal.classList.remove("hidden");
-
-  // Close modal on button click
-  closeBtn.addEventListener("click", () => {
-    modal.classList.add("hidden");
-  });
-
-  // Close modal when clicking outside content
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) {
-      modal.classList.add("hidden");
-    }
-  });
-});
-
-  </script>
+  
 
 
   <!-- <div class="gtranslate_wrapper"></div>
